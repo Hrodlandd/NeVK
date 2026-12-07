@@ -3,7 +3,6 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/NEVK.iml" filepath="$PROJECT_DIR$/.idea/NEVK.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/com.lab11.NEVK.main.iml" filepath="$PROJECT_DIR$/.idea/modules/com.lab11.NEVK.main.iml" />
     </modules>
   </component>
 </project>
