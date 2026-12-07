@@ -47,6 +47,9 @@ public class PostService {
         if ((normalizedContent == null || normalizedContent.isEmpty()) && (image == null || image.isEmpty())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A post needs text or an image");
         }
+        if (normalizedContent != null && normalizedContent.codePointCount(0, normalizedContent.length()) > 5000) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Post text cannot exceed 5000 characters");
+        }
 
         User author = profileService.findUser(email);
         Post post = new Post();

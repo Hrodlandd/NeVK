@@ -42,6 +42,10 @@ class ValidationRulesTest {
             request.setEmail("name@example.com");
             assertFalse(factory.getValidator().validate(request).stream()
                     .anyMatch(v -> v.getPropertyPath().toString().equals("email")));
+
+            request.setEmail("a@" + ".".repeat(16_000) + " ");
+            assertTrue(factory.getValidator().validate(request).stream()
+                    .anyMatch(v -> v.getPropertyPath().toString().equals("email")));
         }
     }
 

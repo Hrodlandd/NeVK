@@ -94,9 +94,12 @@ public class FileStorageService {
             return;
         }
         String filename = imageUrl.substring("/api/uploads/".length());
+        if (filename.isBlank()) {
+            return;
+        }
         try {
             Path file = uploadDirectory.resolve(filename).normalize();
-            if (file.startsWith(uploadDirectory)) {
+            if (file.startsWith(uploadDirectory) && !file.equals(uploadDirectory)) {
                 Files.deleteIfExists(file);
             }
         } catch (IOException exception) {

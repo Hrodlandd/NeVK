@@ -25,6 +25,7 @@ public class User {
 
     private String city;
 
+    @Column(length = 2000)
     private String bio;
 
     private LocalDate dateOfBirth;
